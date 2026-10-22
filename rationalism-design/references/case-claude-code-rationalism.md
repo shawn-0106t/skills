@@ -1,6 +1,6 @@
 # Case: Claude Code — Engineering Rationalism
 
-Source: distilled from Claude Code product CSS (327KB); calibrated 2026-07. Re-verified 2026-10-14 against live claude.com/product/claude-code — the page no longer references claude-brand.shared.min.css; evidence is now 5 Next.js CSS chunks (411,932 B total; md5-10: 6977a2552d / 75228f833e / 715db7abaa / 240946d138 / 42a1a87d90) plus Playwright 1.64 / Edge 155 computed-style probes and DOM scans. 2026-10 revisions: token annotations renamed site-wide (the site dropped its `--swatch--*` / `--_theme---*` naming), primary CTA fill, interactive accent, backdrop-filter, diffuse shadow tiers, figure strategy. The serif ban stands (exempted from verification by owner request).
+Source: distilled from Claude Code product CSS (327KB); calibrated 2026-07. Re-verified 2026-10-14 against live claude.com/product/claude-code — the page no longer references claude-brand.shared.min.css; evidence is now 5 Next.js CSS chunks (411,932 B total; md5-10: 6977a2552d / 75228f833e / 715db7abaa / 240946d138 / 42a1a87d90) plus Playwright 1.64 / Edge 155 computed-style probes and DOM scans. 2026-10 revisions: token annotations renamed site-wide (the site dropped its `--swatch--*` / `--_theme---*` naming), primary CTA fill, interactive accent, backdrop-filter, diffuse shadow tiers, figure strategy. The serif ban stands (exempted from verification by owner request). Dark mode re-verified 2026-10-23 (live probe at `color_scheme='dark'`, Edge headless — the page flips via `prefers-color-scheme:dark` at `:root` / `.theme-main`, no data-theme attribute, `color-scheme` computed value stays `normal`; plus re-parse of the same 5 retained chunks — per-file md5-10 recorded in `tokens_dark_report.json`, identical to the 2026-10-14 manifest: 54 media-dark + 53 `.theme-dark` custom properties; the 2026-10-14 "dark tokens absent" note is thereby retired. Probe engine/version recorded in `computed_dark_report.json` → `engine`).
 Temperament: **engineering pragmatism**. Material honesty, functional minimalism — the interface reads like a sheet of engineering drafting paper, not a glowing screen.
 
 **Claim labels.** Every value below is either *measured* (verified against the live web artifacts) or a *case stance* (a deliberate simplification or deviation — the live site does it differently, we do it this way on purpose). Do not present stances as measurements. **Counts are version-locked**: any ×N occurrence count is only valid inside the CSS version it was counted in — cite the md5 above when citing a count; the durable claims are the values and their relative orders.
@@ -37,16 +37,45 @@ Light (default):
 
 Historical: `#c96442` (former `--swatch--clay-interactive`, "brand-side interactive") was **deleted from the live CSS** by 2026-10 (0 occurrences); the interactive role now resolves to `#c6613f`. Treat `#c96442` as a case stance if you want a four-step clay ramp — not as a live value.
 
-Dark (optional):
+Dark (optional — fully re-verified 2026-10-23; all values *measured* live at `prefers-color-scheme:dark`):
 
 | Role | hex | Usage |
 |---|---|---|
-| bg-primary | `#141413` | Anthropic slate-dark |
-| bg-surface | `#1f1e1d` | Elevated surfaces — `--color-gray-850` |
-| text-primary | `#faf9f5` | Ivory |
-| text-secondary | `#b0aea5` | Cloud gray |
-| border | `#faf9f51a` | 10% ivory fade border — *unverifiable on the 2026-10 marketing page* (dark tokens absent from its CSS, possibly color-mix-derived now); re-verify before citing |
-| border-hover | `#faf9f533` | 20% ivory — same caveat |
+| bg-primary | `#141413` | `--theme-background-primary` = gray-950; body computed ✓ (2026-10-23) |
+| bg-surface | `#1a1918` | `--theme-background-secondary` = gray-900 — **corrected 2026-10-23**; the former `#1f1e1d` (gray-850) is only the accent-band primary (`.theme-accent` / `[data-theme=accent]`) |
+| bg-tertiary | `#262624` | `--theme-background-tertiary` = gray-800 |
+| bg-overlay | `#1a1918` | `--theme-background-overlay` |
+| text-primary | `#faf9f5` | Ivory — `--theme-foreground-primary` = gray-050 ✓ |
+| text-secondary | `#b0aea5` | Cloud gray — `--theme-foreground-secondary` = gray-400 ✓ |
+| text-tertiary | `#87867f` | `--theme-foreground-tertiary` = gray-500 |
+| border | `#5e5d59` | **SOLID** warm gray — `--theme-border-primary` = gray-600 |
+| border-secondary | `#3d3d3a` | `--theme-border-secondary` = gray-700 |
+| border-tertiary | `#30302e` | `--theme-border-tertiary` = gray-750 (DOM dark borders: `#30302e` ×29 + `#3d3d3a` ×10 dominate) |
+| accent | `#c46849` | Clay **darkens one step** in dark mode: `--theme-accent-clay-primary` = `--color-clay-dark` (light mode keeps `#d97757`) |
+| accent-interactive | `#c6613f` | `--theme-accent-clay-interactive` — unchanged from light |
+| button-primary | `#faf9f5` fill + `#141413` text | **Inverted vs light** (ivory fill, ink text) — `--theme-button-primary-bg/-fg` |
+| button-secondary | `#30302e` fill + `#faf9f5` text | `--theme-button-secondary-bg/-fg` |
+| input | `#262624` bg / `#87867f` placeholder / `#faf9f5` text | `--theme-input-*`; the accent-band scope (`.theme-accent` / `[data-theme=accent]`, Pricing & NewsletterDeveloper cards) instead resolves input/checkbox bg to `--color-gray-1000` = `#000` — a ramp step beyond gray-950 |
+| error | `#bf4d43` | `--color-error` (root token, both themes) |
+
+Retired claims (2026-10-23): the `#faf9f51a` / `#faf9f533` alpha-ivory page borders — no such page-level values exist; dark borders are solid ramp grays, and alpha-on-inverse borders belong only to the embedded AppShell's own `--shell-*` layer (see below). "Dark tokens absent from its CSS" is also retired (see Source). Focus outline in dark: `#c46849` solid 2px, offset 2px (tab-walk 8/10 @2px + 2/10 @4px — the Button-module CTAs; light was 9/12 @2px + 3/12 @4px, same mechanism). Page-level shadow tokens (`--shadow-sm/md/lg`) are theme-invariant; the AppShell's own shadow tokens are NOT (see Shadows).
+
+### AppShell demo (embedded product UI) — dual-theme, not always-dark
+
+The embedded Claude Code demo window carries `data-shell-theme="auto"` and follows the page scheme — measured 2026-10-23 via in-page media emulation (843px wide, 14px window radius). The 2026-10-14 light crawl therefore rendered it **light**, which is why dark shell values were unmeasurable then. Its self-contained `--shell-*` layer:
+
+| token | dark | light |
+|---|---|---|
+| `--shell-bg-window` / `-main` | `#0b0b0b` | `#fff` |
+| `--shell-bg-sidebar` | `#151515` | `#f6f6f4` |
+| `--shell-text-primary` | `#fff` | `#0b0b0b` |
+| `--shell-text-secondary` | `#c3c2b7` | `#52514e` |
+| `--shell-border` | `#ffffff1a` | `#0a0a0a1a` |
+| `--shell-fill-hover` | `#ffffff0d` | `#0a0a0a0d` |
+| `--shell-accent-blue` | `#4d9fff` | `#1f6fe5` |
+| `--shell-syntax-keyword` | `#ff8d77` | `#c2452d` |
+
+Shell border strategy: 10% alpha of the **inverse polarity** (`#ffffff1a` on dark, `#0a0a0a1a` on light) — the only alpha-fade borders on the page live inside this demo. The `--shadow-inset-dark` recipe in the Shadows section originates from this demo's CSS (distillation), not from always-dark page chrome.
 
 ## Type Scale
 **Sans-serif only; serifs are banned without exception.**
@@ -124,7 +153,8 @@ Four permitted patterns:
   inset 0 0 0 1px var(--border),
   inset 0 0 3px rgba(0, 0, 0, 0.04);
 
-/* 3. Dark-mode inner-border simulation (product-CSS distillation) */
+/* 3. Dark-mode inner-border simulation (AppShell demo CSS distillation — the demo is
+      dual-theme `data-shell-theme="auto"`, see the AppShell section; not page chrome) */
 --shadow-inset-dark:
   inset 1px 1px 0 -.5px #333,
   inset -1px -1px 0 -.5px #262626,
@@ -137,8 +167,10 @@ Four permitted patterns:
 --shadow-sm: 0 2px 8px  #0000000a;   /* var(--shadow-sm) — defined but 0 usage in current chunks */
 --shadow-md: 0 4px 20px #0000000a;   /* var(--shadow-md), ×7 */
 --shadow-lg: 0 4px 16px #0000001a;   /* var(--shadow-lg), ×1 */
-/* embedded app shells: menu var(--shell-menu-shadow) = 0 12px 40px #00000026, ×3 ·
-   window var(--shell-window-shadow) = 0 0 0 1px #0a0a0a0a, 0 8px 24px #00000006, 0 32px 80px #0000000a, ×1 */
+/* embedded app shells — LIGHT-scheme values: menu var(--shell-menu-shadow) = 0 12px 40px #00000026, ×3 ·
+   window var(--shell-window-shadow) = 0 0 0 1px #0a0a0a0a, 0 8px 24px #00000006, 0 32px 80px #0000000a, ×1
+   dark-scheme (measured 2026-10-23): menu 0 12px 40px #00000073 ·
+   window 0 30px 80px #00000080, 0 0 0 1px #ffffff0f — shell shadow tokens flip with the demo theme */
 ```
 
 Banned: any diffuse drop shadow outside the tiers above (e.g. `0 8px 32px rgba(0,0,0,0.2)`, `0 16px 48px rgba(0,0,0,0.25)`), layered glass shadows plus any backdrop-filter (live usage is zero), and accent-colored glow rings (a `#d97757`-alpha "micro-glow" does **not** exist on the live site). Gradients: the 16 linear-gradients on the 2026-10 page are all functional masks/scrims except one clay gradient inside the embedded CodePanel demo — the no-gradient rule otherwise holds.
@@ -331,7 +363,7 @@ Walk every item before delivery (case-specific, stacked on top of the general `c
 - [ ] Accent limited to `#d97757` (primary) / `#c46849` (deep + focus) / `#c6613f` (interactive, ex-`#c96442`), no chromatic accent beyond the clay family
 - [ ] All sans-serif (YaHei/PingFang/-apple-system/Roboto/Inter), zero serifs
 - [ ] Radius only 0px / 8px / 12px / 9999px — no 4/16/20/24px (case stance)
-- [ ] Shadows only: etched inset (product-side pattern) or the measured 2026-10 token tiers (`0 2px 8px #0000000a` / `0 4px 20px #0000000a` / `0 4px 16px #0000001a`, plus shell surfaces `0 12px 40px #00000026`); no accent-colored glow
+- [ ] Shadows only: etched inset (product-side pattern) or the measured 2026-10 token tiers (`0 2px 8px #0000000a` / `0 4px 20px #0000000a` / `0 4px 16px #0000001a`, plus shell surfaces `0 12px 40px #00000026` — light-scheme values; dark shell: `0 12px 40px #00000073`, window `0 30px 80px #00000080, 0 0 0 1px #ffffff0f`); no accent-colored glow
 - [ ] Focus: `outline: 2px solid #c46849`; offset 4px (Button module) or 2px — 2px is the site-wide majority (measured)
 - [ ] backdrop-filter: none — live 2026-10 has zero usage; no glassmorphism of any kind
 - [ ] Alpha transparency ≤50% and only serving functional hierarchy (hover, borders, disabled)
@@ -340,6 +372,7 @@ Walk every item before delivery (case-specific, stacked on top of the general `c
 - [ ] One core argument per screen / page / slide
 - [ ] CJK body line-height ≥ 1.6
 - [ ] Numerals in tabular figures (tnum) + mono font (2026-10: live agrees — `tabular-nums`)
+- [ ] Dark mode (if used): bg ramp `#141413` / `#1a1918` / `#262624`, SOLID gray borders `#5e5d59` / `#3d3d3a` / `#30302e` (no alpha-ivory page borders), accent darkened one step to `#c46849`, primary button inverted to ivory-fill + ink-text (all measured 2026-10-23)
 
 ## Anti-Examples
 - Glassmorphism of any kind: live 2026-10 has zero backdrop-filter; blur is the most dated "AI-generated" signal

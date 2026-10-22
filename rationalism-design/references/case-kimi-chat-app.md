@@ -1,12 +1,12 @@
 # Case: Kimi App — Paper-Alpha Chat UI
 
-Source: distilled from live www.kimi.com (logged-out zh-CN chat home, "K3" release), probed 2026-10-14 via Playwright 1.64 / Edge 155 computed styles over 708 DOM elements + 262 runtime-injected root tokens (`--Bg-*` / `--Labels-*` / `--Fills-*` / `--ui-*` / `--Colors-*` / `--Always-*` / `--MaskBg-*` / `--Others-*` / `--Separators-*` / `--Syntax-*` / `--BgGp-*` / `--markdown-*` / `--kimi-*`) + 17 CSS chunks (69,435 B, md5-10 manifest in the probing workspace `css_manifest.json`; chunk contents not retained) + follow-up element probes (`kimi_followup_fills.json`, `kimi_followup_send.json`). The token variables are JS-injected at runtime (absent from static HTML) — computed styles are the authoritative evidence. Occurrence counts are version-locked to this crawl.
+Source: distilled from live www.kimi.com (logged-out zh-CN chat home, "K3" release), probed 2026-10-14 via Playwright 1.64 / Edge 155 computed styles over 708 DOM elements + 262 runtime-injected root tokens (`--Bg-*` / `--Labels-*` / `--Fills-*` / `--ui-*` / `--Colors-*` / `--Always-*` / `--MaskBg-*` / `--Others-*` / `--Separators-*` / `--Syntax-*` / `--BgGp-*` / `--markdown-*` / `--kimi-*`) + 17 CSS chunks (69,435 B, md5-10 manifest in the probing workspace `css_manifest.json`; chunk contents not retained) + follow-up element probes (`kimi_followup_fills.json`, `kimi_followup_send.json`). The token variables are JS-injected at runtime (absent from static HTML) — computed styles are the authoritative evidence. Occurrence counts are version-locked to this crawl. Dark mode probed 2026-10-23 (same method at `color_scheme='dark'`, logged-out — login-button probe recorded in `kimi_dark_report.json` → `html_state.login_hint`, engine versions in `engine`): the app flips via `prefers-color-scheme:dark` → `html.dark`; all 262 tokens re-captured (`kimi_dark_root_vars.txt`) and diffed (`kimi_dark_token_diff.json`) — 189 flipped / 73 invariant, zero missing names.
 Temperament: **chromatic abstinence on paper**. The entire functional layer is one hue — black — at four alpha tiers, on a warm-white ground; hierarchy is expressed through alpha steps and fill shifts, never through new hues. Color exists only as a 5px signal dot and inside content (syntax, diff, status). Where the brand book (see boundary below) promotes signature blue to the one functional accent, the app demotes blue to a notification dot: the interface trusts grayscale discipline first.
 
 **Claim labels.** Values tagged *measured* were verified against the live artifacts above (counts included, version-locked to the md5 manifest). Values tagged *case stance* are deliberate distillation choices — the live system does it differently or the evidence is partial. Do not present stances as measurements.
 
 ## Three Inviolable Rules
-1. **One hue, four alphas**: the whole functional layer is `#000` at four alphas — Labels Primary / Secondary / Tertiary / Quaternary = `#000000e6` (90%) / `#00000099` (60%) / `#00000073` (45%) / `#0000004d` (30%) *(all measured; the four text colors observed on the page are exactly these plus `#fff` on ink)*. Hierarchy = alpha steps, not hue steps. Using fixed grays instead of alpha tiers breaks theme-flipping and breaks the case.
+1. **One hue, four alphas — per polarity**: the functional layer is alpha-**black** on paper in light, alpha-**white** on ink in dark. Labels Primary / Secondary / Tertiary / Quaternary = `#000000e6` (90%) / `#00000099` (60%) / `#00000073` (45%) / `#0000004d` (30%) in light ↔ `#ffffffd6` (84%) / `#ffffff8f` (56%) / `#ffffff6b` (42%) / `#ffffff42` (26%) in dark *(both poles measured; the page's text colors are exactly the active theme's alpha set plus the button counter-color — white-on-ink in light, `#121212`-on-white in dark)*. Hierarchy = alpha steps, not hue steps. Using fixed grays instead of alpha tiers breaks theme-flipping and breaks the case.
 2. **The state machine lives in the tokens**: every color/state token — all ten families (`--Bg-*` / `--BgGp-*` / `--Fills-*` / `--Labels-*` / `--Always-*` / `--Colors-*` / `--MaskBg-*` / `--Others-*` / `--Separators-*` / `--Syntax-*`; 204 tokens measured) — ships `-hover` / `-active` variants; type/markdown/library tokens (`--ui-*`, `--markdown-*`, `--kimi-*`, `--swiper-theme-color`) are single-state. Interaction is a fill or border alpha shift (e.g. `--Fills-F1` `#00000008` → hover `#0000000f`) — never a new hue, never a lift shadow.
 3. **Hue is a signal, not a surface**: the only chromatic element in chrome is the KMBlue toolkit dot — `#1783ff` at 5×5px *(measured: exactly one blue fill on the page; bbox in `kimi_followup_fills.json`)*. Content-area hues (code syntax, diff/status colors) belong to the content, not the chrome. A blue button, blue link run, or blue-filled banner breaks the case. (Token layer also carries a Swiper-library default `--swiper-theme-color: #007aff` — not used in chrome; brand-book `#007CFF` does not appear anywhere.)
 
@@ -59,6 +59,24 @@ KMBlue family *(measured — distinct from the brand book's `#007CFF`)*:
 Content hues *(measured token definitions — belong to content, not chrome)*: `--Colors-PositiveGreen` `#16c456` (+25% soft `#16c45640`), `--Colors-Red` `#ff3849` (+`#ff384940`), `--Colors-Orange` `#ff9500`, `--Colors-Purple` `#985ffb`, `--Colors-Green` `#32ff7d`, code syntax (e.g. String `#50a14f`, Comment `#a1a1a1`, Mark `#526fff`), `--Others-BubbleBlue` `#1783ff` (same hue as KMBlue; active `#167cf2`).
 
 Masks: `--MaskBg-Base` `#0006` (scrim), `--MaskBg-Gray` `#303030e6` (tooltip/dark toast).
+
+Dark mode (all *measured* 2026-10-23; trigger `prefers-color-scheme:dark` → `html.dark`, available logged-out):
+
+| Role | token | light | dark |
+|---|---|---|---|
+| page ground | `--Bg-GroundPC` | `#fbfaf9` | `#181817` |
+| main panel | `--Bg-Primary` | `#fff` | `#121212` |
+| secondary fill | `--Bg-Secondary` | `#f5f5f5` | `#1f1f1f` |
+| labels 1–4 | `--Labels-*` | `#000000e6 / 99 / 73 / 4d` | `#ffffffd6 / 8f / 6b / 42` |
+| fills F1–F4 | `--Fills-*` | `#00000008 / 0d / 26 / 40` | `#ffffff0d / 1a / 2e / 40` |
+| separator | `--Separators-S1` | `#00000021` | `#ffffff1f` |
+| KMBlue | `--Colors-KMBlue` | `#1783ff` | `#1a88ff` (lifted; still the only chrome hue — exactly one blue fill in the dark DOM) |
+| user bubble | `--Others-BubbleBlue` / `--Others-BubbleGray_PC` | `#1783ff` / `#f5f5f5` | both `#292929` — bubbles **neutralize**; the blue bubble disappears in dark |
+| composer etch | measured box-shadow | black 13% inset | **white 12%** inset (diffuse black 10% unchanged; `blur(15px)` survives, still ×1) |
+
+The ladder flips black→white AND steps down slightly (90/60/45/30% → 84/56/42/26% opacity). Syntax switches wholesale to a dark scheme (String `#50a14f`→`#89ca78`, Comment `#a1a1a1`→`#5c6370`); toasts/masks lift one step (`--MaskBg-ToastPC` `#2b2b2b`→`#404040`; `--MaskBg-Gray` base `#303030e6` unchanged, hover → `#3b3b3b`-tier / active → `#474747`-tier); `--Others-LightBlueBg` desaturates to a navy-tinted `#1e2a38`.
+
+Theme-flip architecture *(measured 2026-10-23)*: 189 of 262 tokens flip, 73 are theme-invariant. Invariant: ALL `--ui-*` (22), `--markdown-*` (26), `--kimi-*` (9), `--swiper-*` (1) — type scale and layout metrics never retheme. Families that flip 100%: `--Bg-*`, `--BgGp-*`, `--Fills-*`, `--Labels-*`, `--Separators-*`, `--Syntax-*`. `--Always-*` keeps only its 8 base values constant; its 16 `-hover` / `-active` variants flip — "Always" promises the resting state, not the interaction states.
 
 ## Type Scale
 Single system stack *(measured: 100% of text elements resolve to `-apple-system` first; weights 400 dominant, 500 for emphasis — no heavier weight observed)*:
@@ -173,6 +191,7 @@ Walk every item before delivery (case-specific, stacked on top of the general `c
 - [ ] Radius anchored on 10px (controls) + 20px (capsules); support tiers ≤12px (hero/window sweeps 16–34px exempt); circles 50%
 - [ ] Every semantic token ships hover/active variants — a token without its state machine is incomplete
 - [ ] App shell: 240px paper sidebar + white main panel; one centered hero object in the main column
+- [ ] Dark mode (if used): alpha-white tiers `d6/8f/6b/42` on `#181817` ground / `#121212` panel; bubbles neutral `#292929` (no blue bubble); toast/mask lifted one step (`#404040` tier); KMBlue `#1a88ff` still dot-only; composer etch flips to white-12% inset (all measured 2026-10-23)
 
 ## Anti-Examples
 - **Brand-book blue-washing**: painting buttons/links `#007CFF` or `#1783ff` because "Kimi is blue" — that is the marketing case crossing into the app; in the app, blue is a 5px dot
@@ -180,3 +199,4 @@ Walk every item before delivery (case-specific, stacked on top of the general `c
 - **Hue-rich status chrome**: painting nav/badges with the content palette (Purple/Orange/Green) — those hues belong to code blocks and diffs
 - **Lift-on-hover cards**: `translateY` + shadow growth — this system moves fills, not elevations
 - **Weight stacking**: 600/700 headings — the live ramp tops out at 500; hierarchy comes from size tier + alpha
+- **Dark-mode holdovers**: painting the user bubble KMBlue or reusing light toast grays (`#2b2b2b`) in dark — dark neutralizes bubbles to `#292929` and lifts toasts to the `#404040` tier; and flipping only the grounds while keeping black-alpha labels — the ladder must flip to alpha-white as a set
