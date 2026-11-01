@@ -48,18 +48,21 @@
   | 案例 | 气质 | 适用场景 |
   |---|---|---|
   | Claude Code 工程理性风 | 纸感底色、陶土橙强调色、仅四种圆角 | 工具界面、dashboard、技术产品页 |
+  | Claude Duet | 纯 Sans、以对话到交付物的过程为 hero | 主动助手、委派与审批流程、agent 发布/候补页 |
+  | Anthropic 编辑研究拼贴风 | 暖纸色、sans–serif 使命陈述、内容驱动的艺术拼贴 | 使命驱动品牌页、研究/报告中心、政策与编辑页面 |
   | 保时捷暗黑性能风 | 零圆角零阴影、发丝线分格、红色占比 ≤5% | 数据密集页、跑分/性能报告、高级感 |
   | Kimi 开放平台文档黑白风 | 黑即强调色、中性阴影、代码即 hero | API/开发者文档、技术参考页 |
   | Kimi 品牌视觉基建 | 双层色彩、按语义角色分配字体、双层网格、De-coding 纹理 | 品牌页、发布页、市场传播页 |
-  | Kimi 应用界面（www.kimi.com） | 纸面底色、α 黑标签/填充分层、KMBlue 仅作点状信号 | chat/agent 产品界面、助手首页、工具壳 |
+  | Kimi 应用界面（www.kimi.com） | 纸面底色、α 黑标签/填充分层、KMBlue 稀疏用于信号/操作/选中态 | chat/agent 产品界面、助手首页、工具壳 |
 - **横向规范** —— 图表配色语法（默认顺序色阶、分类色 ≤5 种、色盲安全）和图标纪律
   （四个实测层级：控件 / 导航标记 / 标识 logo / 克制象形；内联 SVG、同一族内统一网格、
   `currentColor`），并内置一套 105 枚填充式图标库。
 - **AI 默认反模式清单** —— 会导致设计方案被打回的模板化套路，构建前逐行对照检查。
 - **交付前检查清单** —— 内容真实性、设计纪律、工程质量、对比度与交互状态（WCAG 2.2 AA
-  对比度抽查、focus 环、disabled 及 loading/empty/error 状态），以及强制的无头浏览器截图
-  验证（内置 `scripts/headless-shot.sh`，自动探测 Chrome / Edge / Chromium / Brave /
-  Vivaldi / Opera，Firefox 兜底）。
+  对比度抽查、focus 环、disabled 及 loading/empty/error 状态），另含键盘流程、缩放/重排、
+  语义、点击目标和动态状态的轻量无障碍 smoke checks；这些检查不等于完整 WCAG 合规审计。
+  强制的无头浏览器截图验证使用内置 `scripts/headless-shot.sh`（自动探测 Chrome / Edge /
+  Chromium / Brave / Vivaldi / Opera，Firefox 兜底）。
 
 ### 目录结构
 
@@ -70,15 +73,17 @@ rationalism-design/
 │   └── headless-shot.sh                        # 无头浏览器截图脚本，用于交付前验证
 ├── references/
 │   ├── case-claude-code-rationalism.md         # 完整设计体系：配色、字体、间距、组件
+│   ├── case-claude-duet.md                     # 委派/审批流程、对话到交付物的过程
+│   ├── case-anthropic-editorial.md             # 编辑研究拼贴：sans–serif 使命陈述 + 内容艺术
 │   ├── case-porsche-dark-spec.md               # 暗黑性能风格设计体系
 │   ├── case-kimi-platform-mono-docs.md         # 黑白文档风设计体系
 │   ├── case-kimi-brand-visual-infra.md         # Kimi 品牌体系：双层色彩、按角色分配字体、双层网格
-│   ├── case-kimi-chat-app.md                   # Kimi 应用 chat UI：paper-alpha token 体系、点状唯一彩色
+│   ├── case-kimi-chat-app.md                   # 当前 paper-alpha UI + 稀疏 KMBlue 信号
 │   ├── chart-colors.md                         # 图表配色语法
 │   ├── icons.md                                # 图标纪律
 │   ├── nav-section-rail.md                     # 章节边栏导航：交互骨架测量 + 宿主页面皮肤
 │   ├── anti-patterns.md                        # 需要拒绝的 AI 默认模式
-│   └── checklist.md                            # 交付前检查清单
+│   └── checklist.md                            # 交付前检查 + 轻量无障碍验证
 └── assets/
     └── icons/                                  # 105 枚填充式图标库（24×24、currentColor）+ 索引
 ```

@@ -52,10 +52,12 @@ Page sources and full-length screenshots live in [`demo/`](demo/).
   | Case | Temperament | Use for |
   |---|---|---|
   | Claude Code engineering rationalism | paper base, terracotta accent, four radius states | tool interfaces, dashboards, technical product pages |
+  | Claude Duet | Sans-only, conversation-to-delivery artifact as hero | proactive assistants, delegation and approval flows, agent launch/waitlist pages |
+  | Anthropic editorial research collage | warm paper, sans–serif mission statement, content-derived art collage | mission-led brand pages, research/report hubs, policy and editorial pages |
   | porsche.cn dark performance-spec | zero radius, zero shadow, hairline seams, red ≤5% | data-dense pages, benchmarks, luxury feel |
   | Kimi platform docs monochrome | black-as-accent, neutral shadows, code-as-hero | API/developer docs, technical reference pages |
   | Kimi brand visual infra | two-tier color, fonts-by-role, dual grid, De-coding texture | brand pages, launch pages, marketing pages |
-  | Kimi app UI (www.kimi.com) | paper ground, alpha-black label/fill tiers, KMBlue as dot-only signal | chat/agent product UIs, assistant homepages, tool shells |
+  | Kimi app UI (www.kimi.com) | paper ground, alpha-black label/fill tiers, sparse KMBlue signals/actions/selection | chat/agent product UIs, assistant homepages, tool shells |
 - **Cross-cutting grammars** — chart color grammar (sequential by default, ≤5 categorical
   hues, colorblind-safe) and icon discipline (four measured tiers: controls / wayfinding /
   identity marks / restrained pictograms; inline SVG, one consistent grid per family,
@@ -64,9 +66,11 @@ Page sources and full-length screenshots live in [`demo/`](demo/).
   plan rejected, checked line by line before building.
 - **A pre-delivery checklist** — content truthfulness, design discipline, engineering quality,
   contrast and interactive states (WCAG 2.2 AA contrast spot-checks, focus rings, disabled and
-  loading/empty/error states), and mandatory screenshot verification via the bundled
-  headless-browser script (`scripts/headless-shot.sh` auto-detects Chrome / Edge / Chromium /
-  Brave / Vivaldi / Opera, with Firefox fallback).
+  loading/empty/error states), plus lightweight accessibility smoke checks for keyboard flows,
+  zoom/reflow, semantics, target size, and dynamic status. These checks are not a full WCAG
+  conformance audit. Mandatory screenshot verification uses the bundled headless-browser script
+  (`scripts/headless-shot.sh` auto-detects Chrome / Edge / Chromium / Brave / Vivaldi / Opera,
+  with Firefox fallback).
 
 ### Structure
 
@@ -77,15 +81,17 @@ rationalism-design/
 │   └── headless-shot.sh                        # headless-browser screenshot helper for delivery verification
 ├── references/
 │   ├── case-claude-code-rationalism.md         # full design system: colors, type, spacing, components
+│   ├── case-claude-duet.md                     # delegation/approval flows, conversation-to-delivery artifact
+│   ├── case-anthropic-editorial.md             # editorial research collage: sans–serif mission + content art
 │   ├── case-porsche-dark-spec.md               # dark spec-sheet design system
 │   ├── case-kimi-platform-mono-docs.md         # monochrome docs design system
 │   ├── case-kimi-brand-visual-infra.md         # Kimi brand system: two-tier color, fonts-by-role, dual grid
-│   ├── case-kimi-chat-app.md                   # Kimi app chat UI: paper-alpha token system, dot-only color
+│   ├── case-kimi-chat-app.md                   # current paper-alpha UI + sparse KMBlue signals
 │   ├── chart-colors.md                         # chart color grammar
 │   ├── icons.md                                # icon discipline
 │   ├── nav-section-rail.md                     # section rail navigation: interaction skeleton + host-derived skin
 │   ├── anti-patterns.md                        # AI-default patterns to reject
-│   └── checklist.md                            # pre-delivery checklist
+│   └── checklist.md                            # pre-delivery + light accessibility checks
 └── assets/
     └── icons/                                  # 105-glyph fill-style icon library (24×24, currentColor) + index
 ```

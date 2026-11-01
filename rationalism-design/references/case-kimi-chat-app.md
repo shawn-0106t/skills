@@ -1,34 +1,38 @@
 # Case: Kimi App — Paper-Alpha Chat UI
 
-Source: distilled from live www.kimi.com (logged-out zh-CN chat home, "K3" release), probed 2026-10-14 via Playwright 1.64 / Edge 155 computed styles over 708 DOM elements + 262 runtime-injected root tokens (`--Bg-*` / `--Labels-*` / `--Fills-*` / `--ui-*` / `--Colors-*` / `--Always-*` / `--MaskBg-*` / `--Others-*` / `--Separators-*` / `--Syntax-*` / `--BgGp-*` / `--markdown-*` / `--kimi-*`) + 17 CSS chunks (69,435 B, md5-10 manifest in the probing workspace `css_manifest.json`; chunk contents not retained) + follow-up element probes (`kimi_followup_fills.json`, `kimi_followup_send.json`). The token variables are JS-injected at runtime (absent from static HTML) — computed styles are the authoritative evidence. Occurrence counts are version-locked to this crawl. Dark mode probed 2026-10-23 (same method at `color_scheme='dark'`, logged-out — login-button probe recorded in `kimi_dark_report.json` → `html_state.login_hint`, engine versions in `engine`): the app flips via `prefers-color-scheme:dark` → `html.dark`; all 262 tokens re-captured (`kimi_dark_root_vars.txt`) and diffed (`kimi_dark_token_diff.json`) — 189 flipped / 73 invariant, zero missing names.
-Temperament: **chromatic abstinence on paper**. The entire functional layer is one hue — black — at four alpha tiers, on a warm-white ground; hierarchy is expressed through alpha steps and fill shifts, never through new hues. Color exists only as a 5px signal dot and inside content (syntax, diff, status). Where the brand book (see boundary below) promotes signature blue to the one functional accent, the app demotes blue to a notification dot: the interface trusts grayscale discipline first.
+Source: distilled from live www.kimi.com and re-verified 2026-11-01 through Kimi WebBridge on the logged-in zh-CN K3.1 Pro interface at a 1234 × 661 CSS px viewport. Verification covered chat home with collapsed/expanded sidebar, My Kimi, plugins, scheduled tasks, inspiration, PPT, 3D Make onboarding/home, conversation + preview, account/appearance settings, and dark chat home. Core light/dark color tokens and light interaction variants were re-captured from computed styles. DOM occurrence counts are version-locked to this pass; this was an interface-level review, not a full token-manifest or hover/active audit.
 
-**Claim labels.** Values tagged *measured* were verified against the live artifacts above (counts included, version-locked to the md5 manifest). Values tagged *case stance* are deliberate distillation choices — the live system does it differently or the evidence is partial. Do not present stances as measurements.
+Temperament: **chromatic restraint on paper**. The core functional layer is primarily alpha-black on a warm-white ground; hierarchy comes from alpha steps and fill shifts. KMBlue is a sparse signal, action, and selection color — no longer only a 5px dot. Content, third-party tool icons, and special creation surfaces may carry richer color without changing the core shell.
+
+**Claim labels.** Values tagged *measured* were verified in the 2026-11-01 pass. Values tagged *case stance* are deliberate simplifications for rebuilding. Do not present stances as measurements or apply chat-home geometry to every product surface.
 
 ## Three Inviolable Rules
-1. **One hue, four alphas — per polarity**: the functional layer is alpha-**black** on paper in light, alpha-**white** on ink in dark. Labels Primary / Secondary / Tertiary / Quaternary = `#000000e6` (90%) / `#00000099` (60%) / `#00000073` (45%) / `#0000004d` (30%) in light ↔ `#ffffffd6` (84%) / `#ffffff8f` (56%) / `#ffffff6b` (42%) / `#ffffff42` (26%) in dark *(both poles measured; the page's text colors are exactly the active theme's alpha set plus the button counter-color — white-on-ink in light, `#121212`-on-white in dark)*. Hierarchy = alpha steps, not hue steps. Using fixed grays instead of alpha tiers breaks theme-flipping and breaks the case.
-2. **The state machine lives in the tokens**: every color/state token — all ten families (`--Bg-*` / `--BgGp-*` / `--Fills-*` / `--Labels-*` / `--Always-*` / `--Colors-*` / `--MaskBg-*` / `--Others-*` / `--Separators-*` / `--Syntax-*`; 204 tokens measured) — ships `-hover` / `-active` variants; type/markdown/library tokens (`--ui-*`, `--markdown-*`, `--kimi-*`, `--swiper-theme-color`) are single-state. Interaction is a fill or border alpha shift (e.g. `--Fills-F1` `#00000008` → hover `#0000000f`) — never a new hue, never a lift shadow.
-3. **Hue is a signal, not a surface**: the only chromatic element in chrome is the KMBlue toolkit dot — `#1783ff` at 5×5px *(measured: exactly one blue fill on the page; bbox in `kimi_followup_fills.json`)*. Content-area hues (code syntax, diff/status colors) belong to the content, not the chrome. A blue button, blue link run, or blue-filled banner breaks the case. (Token layer also carries a Swiper-library default `--swiper-theme-color: #007aff` — not used in chrome; brand-book `#007CFF` does not appear anywhere.)
+1. **One functional hue, four alphas — per polarity**: the core functional layer is alpha-black on paper in light and alpha-white on ink in dark. Labels Primary / Secondary / Tertiary / Quaternary = `#000000e6` / `#00000099` / `#00000073` / `#0000004d` in light ↔ `#ffffffd6` / `#ffffff8f` / `#ffffff6b` / `#ffffff42` in dark *(both poles re-measured)*. Hierarchy comes from alpha steps, not arbitrary fixed grays.
+2. **Core interaction state lives in tokens**: Fills, Separators, and KMBlue ship measured `-hover` / `-active` variants. Interaction is primarily a fill or border alpha shift, not hover-elevation or a new hue. This rule covers the core token layer; it is not a claim that every token on every new surface has been recounted.
+3. **KMBlue stays sparse in the core shell**: use it for small badges, text actions, notification signals, and selection outlines. Do not turn it into the default primary-button fill, large banner, or general link color. Content hues, third-party icons, and purpose-built surfaces such as the 3D Make blueprint onboarding are separate systems, not violations of the core shell.
 
 ## When to Use
-Chat/agent product UIs, assistant homepages, tool interfaces that want the Kimi-app look ("参考 kimi.com 应用界面"). Boundary with the other two Kimi cases — three surfaces, three chromatic strategies, do not cross:
-- `case-kimi-brand-visual-infra.md` (kimi.com brand book, marketing): signature blue `#007CFF` as functional accent + expressive pastels. The **app does not use that system**: its blue is `#1783ff`, and it is demoted to a dot signal.
-- `case-kimi-platform-mono-docs.md` (platform.kimi.com, docs): achromatic `#111` on docs chrome, code-as-hero.
-- This case: alpha-black on paper for a conversational product shell.
+Chat/agent product UIs, assistant homepages, conversation shells, and related tool interfaces that want the current Kimi-app look ("参考 kimi.com 应用界面").
+
+Scope the geometry by surface: the 240px sidebar + centered composer describes **chat home**, not conversation preview, settings, media libraries, or every creation tool. Those surfaces share the token foundation but have their own layouts and media treatments.
+
+Boundary with the other Kimi cases:
+- `case-kimi-brand-visual-infra.md`: brand/marketing system with signature blue `#007CFF` and expressive pastels. Do not substitute its blue for the app's measured `#1783ff`.
+- `case-kimi-platform-mono-docs.md`: achromatic developer-docs chrome with code-as-hero.
+- This case: alpha-black on paper for the conversational product shell, with sparse KMBlue signals and surface-specific exceptions.
 
 ## Colors
-All *measured* from the runtime token layer unless noted. Every `--Bg-*` / `--Fills-*` / `--Labels-*` token also ships `-hover` / `-active` variants (the state machine architecture).
+Core values below were *measured* in the current pass.
 
 Grounds:
 
 | Role | token | value | Usage |
 |---|---|---|---|
-| page ground | `--Bg-GroundPC` | `#fbfaf9` | App/sidebar ground (body computed ✓); hover `#f3f3f2`, active `#eeeeed` |
-| main panel | `--Bg-Primary` | `#fff` | Elevated main surface; hover `#f7f7f7`, active `#f2f2f2` |
-| secondary fill | `--Bg-Secondary` | `#f5f5f5` | Sidebar items, secondary surfaces |
-| glass grounds | `--Bg-Primary90/70` | `#ffffffe6` / `#ffffffb3` | Translucent panels (paired with the single blur, see Shadows) |
+| page ground | `--Bg-GroundPC` | `#fbfaf9` | App/sidebar ground |
+| main panel | `--Bg-Primary` | `#fff` | Elevated main surface |
+| secondary fill | `--Bg-Secondary` | `#f5f5f5` | Secondary surfaces; dark composer uses the dark counterpart |
 
-Labels (text) — the four-alpha ladder:
+Labels:
 
 | Role | token | value |
 |---|---|---|
@@ -37,7 +41,7 @@ Labels (text) — the four-alpha ladder:
 | tertiary | `--Labels-Tertiary` | `#00000073` |
 | quaternary | `--Labels-Quaternary` | `#0000004d` |
 
-Fills — the interaction ladder (alpha black):
+Fills and interaction variants:
 
 | token | rest | hover | active |
 |---|---|---|---|
@@ -46,9 +50,9 @@ Fills — the interaction ladder (alpha black):
 | `--Fills-F3` | `#00000026` | `#0000002d` | `#00000031` |
 | `--Fills-F4` | `#00000040` | `#00000045` | `#00000049` |
 
-Separators: `--Separators-S1` = `#00000021` (13% black hairline; hover `#00000028` / active `#0000002c`).
+Separators: `--Separators-S1` = `#00000021`; hover `#00000028`; active `#0000002c`.
 
-KMBlue family *(measured — distinct from the brand book's `#007CFF`)*:
+KMBlue family:
 
 | token | value |
 |---|---|
@@ -56,11 +60,12 @@ KMBlue family *(measured — distinct from the brand book's `#007CFF`)*:
 | `-hover` / `-active` | `#167ff7` / `#167cf2` |
 | `--Others-KMBlueDisabled` | `#1783ff66` |
 
-Content hues *(measured token definitions — belong to content, not chrome)*: `--Colors-PositiveGreen` `#16c456` (+25% soft `#16c45640`), `--Colors-Red` `#ff3849` (+`#ff384940`), `--Colors-Orange` `#ff9500`, `--Colors-Purple` `#985ffb`, `--Colors-Green` `#32ff7d`, code syntax (e.g. String `#50a14f`, Comment `#a1a1a1`, Mark `#526fff`), `--Others-BubbleBlue` `#1783ff` (same hue as KMBlue; active `#167cf2`).
+Measured current uses include small New/membership badges with blue text on 10% blue fill, text actions, and appearance-selection outlines. Content examples include data heatmaps, status colors, syntax, and third-party tool icons; keep these inside their content or tool context.
 
-Masks: `--MaskBg-Base` `#0006` (scrim), `--MaskBg-Gray` `#303030e6` (tooltip/dark toast).
+Masks: `--MaskBg-Base` `#0006`; `--MaskBg-Gray` `#303030e6`; `--MaskBg-ToastPC` `#2b2b2b` in light.
 
-Dark mode (all *measured* 2026-10-23; trigger `prefers-color-scheme:dark` → `html.dark`, available logged-out):
+### Dark mode
+Trigger `prefers-color-scheme: dark` → `html.dark` was re-confirmed. Appearance settings provide light, system, and dark choices.
 
 | Role | token | light | dark |
 |---|---|---|---|
@@ -70,71 +75,67 @@ Dark mode (all *measured* 2026-10-23; trigger `prefers-color-scheme:dark` → `h
 | labels 1–4 | `--Labels-*` | `#000000e6 / 99 / 73 / 4d` | `#ffffffd6 / 8f / 6b / 42` |
 | fills F1–F4 | `--Fills-*` | `#00000008 / 0d / 26 / 40` | `#ffffff0d / 1a / 2e / 40` |
 | separator | `--Separators-S1` | `#00000021` | `#ffffff1f` |
-| KMBlue | `--Colors-KMBlue` | `#1783ff` | `#1a88ff` (lifted; still the only chrome hue — exactly one blue fill in the dark DOM) |
-| user bubble | `--Others-BubbleBlue` / `--Others-BubbleGray_PC` | `#1783ff` / `#f5f5f5` | both `#292929` — bubbles **neutralize**; the blue bubble disappears in dark |
-| composer etch | measured box-shadow | black 13% inset | **white 12%** inset (diffuse black 10% unchanged; `blur(15px)` survives, still ×1) |
+| KMBlue | `--Colors-KMBlue` | `#1783ff` | `#1a88ff` |
+| user bubble | `--Others-BubbleBlue` / `--Others-BubbleGray_PC` | `#1783ff` / `#f5f5f5` | both `#292929` |
 
-The ladder flips black→white AND steps down slightly (90/60/45/30% → 84/56/42/26% opacity). Syntax switches wholesale to a dark scheme (String `#50a14f`→`#89ca78`, Comment `#a1a1a1`→`#5c6370`); toasts/masks lift one step (`--MaskBg-ToastPC` `#2b2b2b`→`#404040`; `--MaskBg-Gray` base `#303030e6` unchanged, hover → `#3b3b3b`-tier / active → `#474747`-tier); `--Others-LightBlueBg` desaturates to a navy-tinted `#1e2a38`.
-
-Theme-flip architecture *(measured 2026-10-23)*: 189 of 262 tokens flip, 73 are theme-invariant. Invariant: ALL `--ui-*` (22), `--markdown-*` (26), `--kimi-*` (9), `--swiper-*` (1) — type scale and layout metrics never retheme. Families that flip 100%: `--Bg-*`, `--BgGp-*`, `--Fills-*`, `--Labels-*`, `--Separators-*`, `--Syntax-*`. `--Always-*` keeps only its 8 base values constant; its 16 `-hover` / `-active` variants flip — "Always" promises the resting state, not the interaction states.
+Flip the grounds, labels, fills, separators, and bubbles as a coordinated set. Dark bubbles stay neutral; do not carry the light blue bubble into dark mode.
 
 ## Type Scale
-Single system stack *(measured: 100% of text elements resolve to `-apple-system` first; weights 400 dominant, 500 for emphasis — no heavier weight observed)*:
+The current body stack is system-native *(measured)*:
 
-`-apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "PingFang SC", "Microsoft YaHei", sans-serif`
+`-apple-system, BlinkMacSystemFont, "Segoe UI", system-ui, Roboto, "Noto Sans", Ubuntu, Cantarell, "Helvetica Neue", sans-serif, Arial, "PingFang SC", "Source Han Sans SC", "Microsoft YaHei UI", "Microsoft YaHei", "Noto Sans CJK SC"`
 
-`--ui-*` ramp (size/line-height, all *measured token definitions*):
+Use these semantic tiers as a *case stance* derived from the current interface. The older `--ui-T1/T2/B1/B2/C1/C2` names were not present on the current root and must not be cited as live tokens.
 
-| token | size / lh | usage |
+| Tier | size / line-height | Usage |
 |---|---|---|
-| `--ui-T1` | 18 / 26 | page titles |
-| `--ui-T2` (+Emphasized) | 16 / 24 | section titles |
-| `--ui-B1` (+Emphasized) | 15 / 22 | body / list items |
-| `--ui-B2` (+Emphasized) | 14 / 20 | default body *(measured dominant: 14px ×31)* |
-| `--ui-C1` (+Emphasized) | 12 / 18 | captions |
-| `--ui-C2` (+Emphasized) | 10 / 14 | micro-labels |
+| T1 | 18 / 26 | Page titles |
+| T2 | 16 / 24 | Section titles |
+| B1 | 15 / 22 | Body / list items |
+| B2 | 14 / 20 | Default UI body; dense controls also resolve to 13.33px |
+| C1 | 12 / 18 | Captions |
+| C2 | 10 / 14 | Micro-labels |
 
-Markdown/content tiers: H2 20px, code blocks 14px *(measured token definitions)*. Numerals: font-variant-numeric was not probed on this surface — set `tnum` in data contexts as a case stance when numbers align.
+Chrome is dominated by weights 400 and 500. Conversation markdown can use 16 / 26 for primary content and 14 / 22 for tool output; content headings and special templates may use heavier weights. Do not impose the chrome-only 400/500 limit on authored content.
 
 ## Radius
-Two anchors *(measured DOM distribution: 10px ×16, 20px ×16, 8px ×6, 12px ×6, 4px ×3, 50% ×2, 0px ×1; singles 16/22/24/34px on window/hero surfaces)* — not a strict four-state system:
+Radius is surface-dependent *(measured)*; the former 10px + 20px pair is no longer dominant.
 
-- `10px` — the control anchor: sidebar items, cards, small surfaces
-- `20px` — the capsule anchor: composer card toolbar pills, model selector, project/plugin triggers (capsule at their control height)
-- `4–12px` support tiers for inner elements; `50%` circles (send button, dots); window/hero sweeps 16–34px
+- `12px` — common controls, new-chat surface, many app elements
+- `24px` — current chat-home composer
+- `16px` — plugin cards, settings groups, and content cards
+- `20px` / `26px` — media and template surfaces in inspiration/PPT/3D Make
+- `8px` / `10px` — support controls and sidebar items; circles use `50%`
 
-(Component chunks additionally showed 4/6/8/10/12/16/100px radii during the crawl — chunk contents not retained, manifest only.)
+Case stance: anchor core controls on 12px, the composer on 24px, and content cards on 16px. Reserve 20/26px for media surfaces instead of forcing every component into one radius ladder.
 
-Case stance: when rebuilding, anchor on 10px + 20px and keep support tiers minimal; do not import the four-state rule from other cases here.
-
-## Shadows
-Chrome is essentially shadowless — hover/active are fill shifts. Two measured instances (different hosts; #1 identified on the composer card, #2's host element not identified):
+## Shadows and Blur
+The current chat-home composer uses the same static shadow in light and dark *(measured)*:
 
 ```css
-/* 1. Measured on the composer card: hairline etch + one soft diffuse (layered) */
-box-shadow:
-  rgba(0, 0, 0, 0.13) 0 0 0 0.5px inset,
-  rgba(0, 0, 0, 0.10) 0 4px 16px 0;
-
-/* 2. Measured on an unidentified surface — do not stack with #1 on one element */
 box-shadow:
   rgba(0, 0, 0, 0.03) 0 4px 12px 0,
   rgba(0, 0, 0, 0.07) 0 5px 16px -4px;
-
-/* 3. The single permitted blur */
-backdrop-filter: blur(15px);   /* ×1 on the page */
 ```
 
-Banned: hover-elevation shadows (interaction is fill shift), colored glows, layered glass stacks.
+It has **no backdrop blur and no inset etch** in either theme. The expanded light sidebar separately resolves to `rgba(0,0,0,.1) 0 4px 16.4px 0`.
+
+Do not apply the old “one `blur(15px)` per page” rule across the site. In the current DOM pass, inspiration used `blur(15px)` ×45, PPT ×31, and 3D Make ×12; conversation preview also used `blur(5px)`. These are surface-specific media/overlay treatments, not reasons to add glass effects to the core chat home.
+
+Case stance: keep hover interaction free of lift shadows. Use static shadows for layering and reserve blur for surfaces that already need media overlay or floating-panel treatment.
 
 ## Layout Concept
-App shell: paper sidebar rail (the new-chat rail measured 240px wide) on `--Bg-GroundPC` + white main panel (`--Bg-Primary`); sidebar header 56px *(measured)*. The main column centers one hero object — the composer card — with icon+label pill shortcuts below and a filings footer. Navigation is icon+label rows with fill-step hover; projects/history sections are quiet text lists. Whitespace does the hierarchy work; chrome almost never draws attention to itself.
+- **Chat home**: 240px paper sidebar when expanded, white main panel, centered composer with shortcut pills below. A collapsed navigation rail is also supported.
+- **Conversation**: chat column with bottom composer; preview/artifact mode can become a chat + preview split with its own toolbar.
+- **My Kimi / settings**: centered content or dedicated settings navigation with grouped 16px-radius surfaces; blue may appear in data, actions, and selection states.
+- **Plugins / tasks**: searchable card collections or task empty/list states; blue badges and text actions are permitted.
+- **Inspiration / PPT / 3D Make**: media-led grids and template previews. 3D Make onboarding has a separate full-blue blueprint language; do not treat it as the default Kimi chrome.
 
 ## Signature Element
-**The paper-and-alpha restraint itself, capped by one blue dot**: a 5×5px KMBlue dot on the toolkit trigger is the only color in the entire chrome — a notification signal, not a style. Secondary signatures: the circular send/login trigger, the KIMI black wordmark, capsule toolbar pills. Real product UI is the page — no marketing artwork on this surface.
+**Paper-and-alpha restraint with sparse KMBlue signals**: warm grounds, alpha-based hierarchy, the KIMI wordmark, a 24px-radius composer, capsule shortcuts, and small blue indications or actions where they carry meaning. The signature is not a quota of exactly one blue element.
 
 ## Key Components
-Recipes below are **case stance** — token values are measured, geometry is approximated from the live capture unless noted.
+Geometry below is *case stance* unless explicitly marked measured.
 
 Sidebar nav item:
 
@@ -142,61 +143,66 @@ Sidebar nav item:
 .nav-item {
   display: flex; align-items: center; gap: 10px;
   height: 36px; padding: 0 12px; border: 0; border-radius: 10px;
-  background: none; color: var(--Labels-Secondary);  /* 60% black */
+  background: none; color: var(--Labels-Secondary);
   cursor: pointer; text-align: left;
 }
 .nav-item:hover { background: var(--Fills-F2-hover); color: var(--Labels-Primary); }
 .nav-item.on { background: var(--Fills-F3); color: var(--Labels-Primary); font-weight: 500; }
+.new-chat { border-radius: 12px; background: var(--Bg-Primary); }
 ```
 
-Composer card (hero object):
+Composer *(measured geometry and shadow)*:
 
 ```css
 .composer {
-  border-radius: 20px;
+  border-radius: 24px;
   background: var(--Bg-Primary);
   box-shadow:
-    rgba(0, 0, 0, 0.13) 0 0 0 0.5px inset,
-    rgba(0, 0, 0, 0.10) 0 4px 16px 0;
-  backdrop-filter: blur(15px);
+    rgba(0, 0, 0, 0.03) 0 4px 12px 0,
+    rgba(0, 0, 0, 0.07) 0 5px 16px -4px;
 }
-.composer .pill {                 /* model / project / plugin triggers */
+.dark .composer { background: var(--Bg-Secondary); }
+.composer .pill {
   height: 32px; padding: 0 12px; border-radius: 20px;
   background: var(--Fills-F1); color: var(--Labels-Secondary);
 }
 .composer .pill:hover { background: var(--Fills-F1-hover); }
-.composer .send {                 /* ink circle — fill unresolved at logged-out state (appears ink-dimmed; case stance) */
+.composer .send {
   width: 36px; height: 36px; border-radius: 50%;
-  background: var(--Labels-Primary); color: #fff;
-}
-.toolkit-dot {                    /* the only hue in chrome */
-  width: 5px; height: 5px; border-radius: 50%;
-  background: var(--Colors-KMBlue);
 }
 ```
 
-Top-bar actions: 下载桌面端 = ink button — **measured** fill `#000000e6` (= `--Labels-Primary`), class `kimi-button primary`, white text (`kimi_followup_fills.json`); 登录 = surface pill (`--Bg-Secondary90`, Labels-Secondary — *case stance*, fill not probed per-element). Shortcut chips under the composer: white pills, `--Separators-S1` hairline, icon + label in Labels-Secondary.
+Small signal badge *(color measured; geometry case stance)*:
 
-Tooltip / dark toast: `--MaskBg-Gray` `#303030e6` fill *(token measured)*; radius and text styling observed during the crawl in the Tooltip chunk CSS — contents not retained.
+```css
+.signal-badge {
+  color: var(--Colors-KMBlue);
+  background: #1783ff1a;
+  border-radius: 4px;
+}
+```
+
+Tooltip / dark toast: `--MaskBg-Gray` `#303030e6` and `--MaskBg-ToastPC` `#2b2b2b` are measured tokens. Use them for transient overlays rather than introducing a new neutral palette.
 
 ## Acceptance Checklist
-Walk every item before delivery (case-specific, stacked on top of the general `checklist.md`):
+Walk every applicable item before delivery, stacked on top of the general `checklist.md`:
 
-- [ ] Functional layer built from alpha-black tiers (`e6/99/73/4d` labels; `F1–F4` fills) on `#fbfaf9`/`#fff` grounds — no fixed grays substituting for alpha tiers
-- [ ] Exactly one hue in chrome: KMBlue `#1783ff`, and only as a small signal (dot/badge ≤6px) — never as button fill, link color, or banner
-- [ ] Content hues (syntax/diff/status) appear only inside content surfaces
-- [ ] Interaction = fill/border alpha shift via `-hover`/`-active` token variants; no lift shadows, no color-morphing hovers
-- [ ] Shadows only the two measured shadow layers; blur only `blur(15px)` ×1 surface
-- [ ] Type: `--ui-*` ramp (T1/T2/B1/B2/C1/C2) with paired line-heights; weights 400/500 only
-- [ ] Radius anchored on 10px (controls) + 20px (capsules); support tiers ≤12px (hero/window sweeps 16–34px exempt); circles 50%
-- [ ] Every semantic token ships hover/active variants — a token without its state machine is incomplete
-- [ ] App shell: 240px paper sidebar + white main panel; one centered hero object in the main column
-- [ ] Dark mode (if used): alpha-white tiers `d6/8f/6b/42` on `#181817` ground / `#121212` panel; bubbles neutral `#292929` (no blue bubble); toast/mask lifted one step (`#404040` tier); KMBlue `#1a88ff` still dot-only; composer etch flips to white-12% inset (all measured 2026-10-23)
+- [ ] Core functional layer uses alpha-black tiers on `#fbfaf9` / `#fff`, not arbitrary fixed grays
+- [ ] KMBlue is limited to meaningful signals, badges, text actions, and selection states in the core shell; no default blue primary buttons or large blue banners
+- [ ] Content, third-party icons, and special creation surfaces are scoped separately from core chrome
+- [ ] Core interaction uses measured fill/border token variants without hover-elevation shadows
+- [ ] Composer uses 24px radius, the current two-layer static shadow, no backdrop blur, and no old inset etch; dark composer uses `#1f1f1f`
+- [ ] Radius follows surface roles: 12px controls, 24px composer, 16px content cards; 20/26px media surfaces only where appropriate
+- [ ] System font stack; chrome weights stay primarily 400/500, with content typography scoped separately
+- [ ] Chat home uses the 240px expanded sidebar + centered composer; conversation, settings, and media tools are not forced into that layout
+- [ ] Blur and media shadows are chosen per surface instead of applying the old single-blur rule globally
+- [ ] Dark mode flips the full token set: alpha-white labels, dark grounds/fills, neutral `#292929` bubbles, and `#1a88ff` KMBlue
 
 ## Anti-Examples
-- **Brand-book blue-washing**: painting buttons/links `#007CFF` or `#1783ff` because "Kimi is blue" — that is the marketing case crossing into the app; in the app, blue is a 5px dot
-- **Fixed-gray substitution**: `#666`/`#999` instead of the alpha tiers — kills theme-flipping and the layered hover states
-- **Hue-rich status chrome**: painting nav/badges with the content palette (Purple/Orange/Green) — those hues belong to code blocks and diffs
-- **Lift-on-hover cards**: `translateY` + shadow growth — this system moves fills, not elevations
-- **Weight stacking**: 600/700 headings — the live ramp tops out at 500; hierarchy comes from size tier + alpha
-- **Dark-mode holdovers**: painting the user bubble KMBlue or reusing light toast grays (`#2b2b2b`) in dark — dark neutralizes bubbles to `#292929` and lifts toasts to the `#404040` tier; and flipping only the grounds while keeping black-alpha labels — the ladder must flip to alpha-white as a set
+- **Brand-book blue-washing**: making primary buttons or large banners `#007CFF` / `#1783ff` in the core chat shell
+- **Dot-only purism**: removing meaningful blue badges, text actions, or selection outlines because the old case allowed only a 5px dot
+- **Fixed-gray substitution**: replacing the alpha ladder with unrelated `#666` / `#999` values
+- **Radius regression**: forcing 10px + 20px onto every surface, or restoring the old 20px composer
+- **Composer archaeology**: restoring the old inset etch, dark white-inset, or `blur(15px)` on the current composer
+- **Homepage absolutism**: applying the centered-composer layout or a one-blur limit to conversation preview, settings, media libraries, and creation tools
+- **Dark-mode holdovers**: retaining blue user bubbles or black-alpha labels in dark mode
