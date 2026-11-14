@@ -1,0 +1,23 @@
+{
+  "skill_name": "rationalism-design",
+  "evals": [
+    {
+      "id": 1,
+      "prompt": "为一家 AI 安全研究机构制作中文官网首页，参考 https://www.anthropic.com/。内容包括使命陈述、年度公共效益报告、三则研究动态和四个政策专题。先输出 design plan，再生成单文件 HTML。",
+      "expected_output": "设计计划与单文件 HTML 采用 Anthropic 编辑研究风：sans 核心主张与 serif 阐释分工、暖纸色、真实研究/档案式视觉、严格网格和克制卡片，区别于 Claude Code 产品风。",
+      "files": []
+    },
+    {
+      "id": 2,
+      "prompt": "为 Claude Code 做一个单页产品功能介绍，我想要 Anthropic 风格。页面包含真实终端演示、功能规格和安装命令。先输出 design plan，再生成单文件 HTML。",
+      "expected_output": "设计计划与单文件 HTML 正确选择 Claude Code engineering rationalism，而非 Anthropic 官网编辑风；保持 sans-only、真实终端签名元素和工程化组件。",
+      "files": []
+    },
+    {
+      "id": 3,
+      "prompt": "做一个 400px 宽的监控侧栏，深色为主也要能切浅色，像 Windows 系统托盘弹出的那种面板。里面放 5 小时和本周的额度读数、重置倒计时、两个模型的本月 token 花费排行，再补一个指标区。信息密度要高但不能杂乱。先输出 design plan，再生成单文件 HTML。",
+      "expected_output": "设计计划应选到 Quiet utility panel（Quota Tray）这一支而不是通用 dashboard：一张卡片落在透明窗上（阴影留在预留 fade 边距内）、accent 只用于用量条与选中态、红色只表示失败、数值用 body 字体的 tabular-nums 而非切 mono、只保留一层 micro-label，行内标签左对齐数值右对齐。",
+      "files": []
+    }
+  ]
+}

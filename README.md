@@ -26,11 +26,13 @@ Core belief: **modern is not one fixed look — it is the inevitable form of the
 Every page needs a reason why only it could look that way.
 
 Use it when a page looks "too generic / too templated / too AI-flavored", or when building or
-redesigning an HTML page, report, dashboard, landing page, or data-driven page.
+redesigning an HTML page, report, dashboard, landing page, side panel, or data-driven page.
 
 Scope: this is a single-page aesthetics playbook. Multi-page products additionally need
 information architecture, navigation patterns, and full component-state coverage — for those,
-defer to platform design systems (Material 3, Fluent 2).
+defer to platform design systems (Material 3, Fluent 2). Narrow desktop-shell surfaces — tray
+panels, 320–480 px side panels, extension popups, editor webviews — stay in scope; see the
+Quiet utility panel case for what changes there.
 
 ### Demo
 
@@ -58,6 +60,7 @@ Page sources and full-length screenshots live in [`demo/`](demo/).
   | Kimi platform docs monochrome | black-as-accent, neutral shadows, code-as-hero | API/developer docs, technical reference pages |
   | Kimi brand visual infra | two-tier color, fonts-by-role, dual grid, De-coding texture | brand pages, launch pages, marketing pages |
   | Kimi app UI (www.kimi.com) | paper ground, alpha-black label/fill tiers, sparse KMBlue signals/actions/selection | chat/agent product UIs, assistant homepages, tool shells |
+  | Quiet utility panel (Quota Tray) | quiet utility: one card on a transparent window, two per-theme ladders, accent spent only on usage and selection | tray panels, 320–480 px side panels, extension popups, mini dashboards |
 - **Cross-cutting grammars** — chart color grammar (sequential by default, ≤5 categorical
   hues, colorblind-safe) and icon discipline (four measured tiers: controls / wayfinding /
   identity marks / restrained pictograms; inline SVG, one consistent grid per family,
@@ -87,11 +90,14 @@ rationalism-design/
 │   ├── case-kimi-platform-mono-docs.md         # monochrome docs design system
 │   ├── case-kimi-brand-visual-infra.md         # Kimi brand system: two-tier color, fonts-by-role, dual grid
 │   ├── case-kimi-chat-app.md                   # current paper-alpha UI + sparse KMBlue signals
+│   ├── case-quota-tray-panel.md                # narrow tray/side panel: per-theme ladders, usage/selection-only accent
 │   ├── chart-colors.md                         # chart color grammar
 │   ├── icons.md                                # icon discipline
 │   ├── nav-section-rail.md                     # section rail navigation: interaction skeleton + host-derived skin
 │   ├── anti-patterns.md                        # AI-default patterns to reject
 │   └── checklist.md                            # pre-delivery + light accessibility checks
+├── evals/
+│   └── evals.json                              # test prompts for triggering and output quality
 └── assets/
     └── icons/                                  # 105-glyph fill-style icon library (24×24, currentColor) + index
 ```

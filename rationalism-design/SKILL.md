@@ -1,13 +1,13 @@
 ---
 name: rationalism-design
-description: Design playbook for building distinctive, engineering-rational web pages that reject the "AI default look". Core belief - modern is not a fixed look, it is the inevitable form of the specific content. Use whenever the user asks to build, redesign, or style an HTML page, report, dashboard, landing page, or data-driven page, or says a page looks "too generic / too templated / too AI-flavored", or references a site and asks to "make it like this". Includes a structured clarification step (style anchor is a gating decision), a distilled case library (Claude Code engineering rationalism, Porsche dark performance-spec), an AI-default anti-pattern list, and a pre-delivery checklist.
+description: Design playbook for building distinctive, engineering-rational web pages that reject the "AI default look". Core belief - modern is not a fixed look, it is the inevitable form of the specific content. Use whenever the user asks to build, redesign, or style an HTML page, report, dashboard, landing page, side panel, or data-driven page, or says a page looks "too generic / too templated / too AI-flavored", or references a site and asks to "make it like this". Includes a structured clarification step (style anchor is a gating decision), a distilled case library (Claude Code engineering rationalism, Porsche dark performance-spec, quiet utility tray/side panels), an AI-default anti-pattern list, and a pre-delivery checklist.
 ---
 
 # Rationalism Design Playbook
 
 Build web pages with a brand voice and no AI-default feel. Core belief: **modern is not one fixed look — it is the inevitable form of this specific content**. Every page needs a reason why only it could look this way.
 
-Scope: this is a single-page aesthetics playbook. Multi-page products additionally need information architecture, navigation patterns, page templates, and full component-state coverage — for those, defer to platform design systems (Material 3, Fluent 2); they are out of scope here.
+Scope: this is a single-page aesthetics playbook. Multi-page products additionally need information architecture, navigation patterns, page templates, and full component-state coverage — for those, defer to platform design systems (Material 3, Fluent 2); they are out of scope here. Nor are the surfaces limited to browser pages: narrow desktop-shell panels (tray panels, 320–480 px side panels, extension popups, editor webviews) obey the same disciplines, with two extra consequences — the ground is still one card on a transparent window, and the accent has no room to be decorative (see the Quiet utility panel case).
 
 ## Five Core Disciplines
 
@@ -83,6 +83,7 @@ Walk `references/checklist.md`.
 | Monochrome engineering docs (platform.kimi.com) | API/developer docs, spec sheets, technical reference; black-as-accent, neutral shadows, code-as-hero | `references/case-kimi-platform-mono-docs.md` |
 | Kimi brand visual infra (kimi.com/resources/kimi-brand) | Brand pages, launch pages, marketing pages needing the technology + humanism dual tone; two-tier color, fonts-by-role, dual grid, De-coding texture | `references/case-kimi-brand-visual-infra.md` |
 | Kimi app UI (www.kimi.com) | Chat/agent product interfaces, assistant homepages, tool shells wanting the Kimi-app look; paper ground + alpha-black label/fill tiers + KMBlue as sparse signal/action/selection accent | `references/case-kimi-chat-app.md` |
+| Quiet utility panel (Quota Tray) | Narrow, information-dense monitoring surfaces: tray panels, 320–480 px side panels, extension popups, mini dashboards; two per-theme token ladders, accent spent only on usage and selection, contrast gated by script | `references/case-quota-tray-panel.md` |
 | Chart color grammar | Any page with charts or data visualization | `references/chart-colors.md` |
 | Icon discipline | Any page that uses icons | `references/icons.md` |
 | Section rail navigation | Long single-page docs (≥4 anchored sections) needing edge wayfinding — interaction skeleton measured from kimi.com, skin regrown from the host page | `references/nav-section-rail.md` |

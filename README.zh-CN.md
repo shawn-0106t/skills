@@ -25,10 +25,12 @@
 每个页面都需要一个"只有它能长这样"的理由。
 
 适用场景：页面看起来"太通用 / 太模板化 / AI 味太重"，或需要新建、重设计 HTML 页面、
-报告、dashboard、落地页、数据驱动页面。
+报告、dashboard、落地页、侧边面板、数据驱动页面。
 
 适用边界：这是一个单页美学 playbook。多页面产品还需要信息架构、导航模式和完整的组件
 状态覆盖 —— 这些请交给平台设计系统（Material 3、Fluent 2），不在本 skill 范围内。
+窄尺寸的桌面壳界面——托盘面板、320–480 px 侧栏、扩展弹窗、编辑器 webview——仍在范围内，
+具体差异见"静默工具面板"案例。
 
 ### 演示
 
@@ -54,6 +56,7 @@
   | Kimi 开放平台文档黑白风 | 黑即强调色、中性阴影、代码即 hero | API/开发者文档、技术参考页 |
   | Kimi 品牌视觉基建 | 双层色彩、按语义角色分配字体、双层网格、De-coding 纹理 | 品牌页、发布页、市场传播页 |
   | Kimi 应用界面（www.kimi.com） | 纸面底色、α 黑标签/填充分层、KMBlue 稀疏用于信号/操作/选中态 | chat/agent 产品界面、助手首页、工具壳 |
+  | 静默工具面板（Quota Tray） | 透明窗上的一张卡片、双主题各自一套色阶、强调色只用于用量与选中 | 托盘面板、320–480 px 侧栏、扩展弹窗、迷你 dashboard |
 - **横向规范** —— 图表配色语法（默认顺序色阶、分类色 ≤5 种、色盲安全）和图标纪律
   （四个实测层级：控件 / 导航标记 / 标识 logo / 克制象形；内联 SVG、同一族内统一网格、
   `currentColor`），并内置一套 105 枚填充式图标库。
@@ -79,11 +82,14 @@ rationalism-design/
 │   ├── case-kimi-platform-mono-docs.md         # 黑白文档风设计体系
 │   ├── case-kimi-brand-visual-infra.md         # Kimi 品牌体系：双层色彩、按角色分配字体、双层网格
 │   ├── case-kimi-chat-app.md                   # 当前 paper-alpha UI + 稀疏 KMBlue 信号
+│   ├── case-quota-tray-panel.md                # 窄尺寸托盘/侧栏：双主题色阶、强调色仅用于用量与选中
 │   ├── chart-colors.md                         # 图表配色语法
 │   ├── icons.md                                # 图标纪律
 │   ├── nav-section-rail.md                     # 章节边栏导航：交互骨架测量 + 宿主页面皮肤
 │   ├── anti-patterns.md                        # 需要拒绝的 AI 默认模式
 │   └── checklist.md                            # 交付前检查 + 轻量无障碍验证
+├── evals/
+│   └── evals.json                              # 触发与产出质量的测试 prompt
 └── assets/
     └── icons/                                  # 105 枚填充式图标库（24×24、currentColor）+ 索引
 ```
