@@ -59,7 +59,7 @@ Page sources and full-length screenshots live in [`demo/`](demo/).
   | porsche.cn dark performance-spec | zero radius, zero shadow, hairline seams, red ≤5% | data-dense pages, benchmarks, luxury feel |
   | Kimi platform docs monochrome | black-as-accent, neutral shadows, code-as-hero | API/developer docs, technical reference pages |
   | Kimi brand visual infra | two-tier color, fonts-by-role, dual grid, De-coding texture | brand pages, launch pages, marketing pages |
-  | Kimi app UI (www.kimi.com) | paper ground, alpha-black label/fill tiers, sparse KMBlue signals/actions/selection | chat/agent product UIs, assistant homepages, tool shells |
+  | Kimi app UI (www.kimi.com) | paper ground, alpha-black label/fill tiers, sparse KMBlue signals/actions/selection | chat/agent product UIs, file cards and file-tree surfaces, assistant homepages, tool shells |
   | Quiet utility panel (Quota Tray) | quiet utility: one card on a transparent window, two per-theme ladders, accent spent only on usage and selection | tray panels, 320–480 px side panels, extension popups, mini dashboards |
 - **Cross-cutting grammars** — chart color grammar (sequential by default, ≤5 categorical
   hues, colorblind-safe) and icon discipline (four measured tiers: controls / wayfinding /
@@ -89,7 +89,7 @@ rationalism-design/
 │   ├── case-porsche-dark-spec.md               # dark spec-sheet design system
 │   ├── case-kimi-platform-mono-docs.md         # monochrome docs design system
 │   ├── case-kimi-brand-visual-infra.md         # Kimi brand system: two-tier color, fonts-by-role, dual grid
-│   ├── case-kimi-chat-app.md                   # current paper-alpha UI + sparse KMBlue signals
+│   ├── case-kimi-chat-app.md                   # current paper-alpha UI + sparse KMBlue signals + file layer (cards, drawer, console)
 │   ├── case-quota-tray-panel.md                # narrow tray/side panel: per-theme ladders, usage/selection-only accent
 │   ├── chart-colors.md                         # chart color grammar
 │   ├── icons.md                                # icon discipline
