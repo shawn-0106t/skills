@@ -1,0 +1,15 @@
+# This repo has no package ecosystem — its only dependency is the Actions it calls.
+# Minor and patch bumps land in one PR per week; major bumps (which usually mean a
+# Node runtime migration inside the action) open separately so each one gets read.
+version: 2
+
+updates:
+  - package-ecosystem: github-actions
+    directory: /
+    schedule:
+      interval: weekly
+    groups:
+      actions-minor-and-patch:
+        update-types:
+          - "minor"
+          - "patch"

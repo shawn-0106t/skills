@@ -1,0 +1,24 @@
+# Secrets. This repo must never carry credentials; these patterns are a safety net
+# for a stray local file, not a substitute for the pre-commit hook and the CI scan.
+.env
+.env.*
+*.key
+*.pem
+credentials*
+secrets*
+
+# OS metadata
+Thumbs.db
+Desktop.ini
+.DS_Store
+
+# Editors and local tooling
+.vscode/
+.idea/
+*.swp
+*~
+
+# Local byproducts that should never be committed
+*.bak
+*.bak-*
+*.log
