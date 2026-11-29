@@ -1,0 +1,52 @@
+# CI for a documentation-only skills repo. The four-gate template (format / lint /
+# test / lockfile freeze) has nothing to run here, so the gates are the two things
+# that can actually regress: leaked secrets in history, and broken shell in the one
+# bundled script that users execute on their own machines.
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  # Second line of defence behind the local pre-commit hook: gitleaks cannot be
+  # bypassed with --no-verify, a fresh clone, or a web edit.
+  gitleaks:
+    name: gitleaks (full history)
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read # gitleaks-action@v3 needs no license for a personal public repo
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          fetch-depth: 0 # full history, not just the diff
+
+      - uses: gitleaks/gitleaks-action@v3
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          # Pinned below 8.30.x, which has a detection regression (gitleaks #2170:
+          # rules load but never match). Carry the pin across major bumps until
+          # upstream fixes it and the fix is verified.
+          GITLEAKS_VERSION: 8.29.1
+
+  shellcheck:
+    name: shellcheck
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+
+      # ShellCheck ships preinstalled on GitHub-hosted Ubuntu runners, so this needs
+      # no action and no install step. -S warning keeps style/info out of the gate.
+      - name: ShellCheck every tracked shell script
+        run: |
+          mapfile -t scripts < <(git ls-files '*.sh')
+          if [ ${#scripts[@]} -eq 0 ]; then
+            echo "::warning::No tracked shell scripts found"
+            exit 0
+          fi
+          shellcheck -S warning "${scripts[@]}"
